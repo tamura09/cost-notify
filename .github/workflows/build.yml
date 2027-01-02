@@ -19,7 +19,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
   group: build-${{ github.ref }}
@@ -74,6 +73,9 @@ jobs:
     # dependency would skip this job too. workflow_dispatch on main redeploys
     # without a code change.
     if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-26.04-arm
     strategy:
       matrix:
